@@ -1,0 +1,25 @@
+plugins {
+    id 'java'
+    id 'application' // mainClassName 실행을 위해 추가
+}
+
+group 'com.example'
+version '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral() // 라이브러리를 받을 저장소
+}
+
+dependencies {
+    // Netty 라이브러리 추가 (최신 안정 버전)
+    implementation 'io.netty:netty-all:4.1.101.Final'
+}
+
+application {
+    // 실행할 메인 클래스 지정
+    mainClass = 'manual.tcp.NettyTCPServer'
+}
+
+tasks.withType(JavaCompile) {
+    options.encoding = 'UTF-8'
+}
